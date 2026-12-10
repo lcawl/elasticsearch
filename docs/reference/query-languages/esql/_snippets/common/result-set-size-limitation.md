@@ -36,12 +36,12 @@ In both cases, the filtering by `field0` in the first query or the grouping by `
 * `esql.query.timeseries_result_truncation_default_size`
 * `esql.query.timeseries_result_truncation_max_size`
 
-Time-series queries that use the [`TS`](/reference/query-languages/esql/commands/ts.md) or [`PROMQL`](/reference/query-languages/esql/commands/promql.md) source commands, including requests to the [{{promql}} HTTP API](/reference/query-languages/promql/promql-http-api.md), use the time-series settings.
+A `TS` query that uses `STATS`, and a `PROMQL` query (including a request to the [{{promql}} HTTP API](/reference/query-languages/promql/promql-http-api.md)), use the time-series settings. A `TS` query without `STATS`, such as `TS metrics-*`, uses the regular settings.
 :::
 :::{applies-item} stack: ga
 The current default is [`esql.query.result_truncation_default_size`](/reference/elasticsearch/configuration-reference/esql-settings.md#esql-query-result-truncation-default-size). The current maximum is [`esql.query.result_truncation_max_size`](/reference/elasticsearch/configuration-reference/esql-settings.md#esql-query-result-truncation-max-size).
 
-For time-series queries that use the [`TS`](/reference/query-languages/esql/commands/ts.md) or [`PROMQL`](/reference/query-languages/esql/commands/promql.md) source commands (including requests to the [{{promql}} HTTP API](/reference/query-languages/promql/promql-http-api.md)), the current default is [`esql.query.timeseries_result_truncation_default_size`](/reference/elasticsearch/configuration-reference/esql-settings.md#esql-query-timeseries-result-truncation-default-size) and the current maximum is [`esql.query.timeseries_result_truncation_max_size`](/reference/elasticsearch/configuration-reference/esql-settings.md#esql-query-timeseries-result-truncation-max-size).
+For a `TS` query that uses `STATS`, and for a `PROMQL` query (including a request to the [{{promql}} HTTP API](/reference/query-languages/promql/promql-http-api.md)), the current default is [`esql.query.timeseries_result_truncation_default_size`](/reference/elasticsearch/configuration-reference/esql-settings.md#esql-query-timeseries-result-truncation-default-size) and the current maximum is [`esql.query.timeseries_result_truncation_max_size`](/reference/elasticsearch/configuration-reference/esql-settings.md#esql-query-timeseries-result-truncation-max-size). A `TS` query without `STATS`, such as `TS metrics-*`, uses the regular default and maximum.
 :::
 ::::
 
