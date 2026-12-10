@@ -69,6 +69,15 @@ The `data` object shape depends on the route (for example, `resultType` and `res
 
 When the `limit` is reached and the server detects truncation, the response might include a top-level `warnings` array (strings). The warning is `results truncated due to limit`.
 
+::::{applies-switch}
+:::{applies-item} serverless: preview
+{{serverless-full}} uses the same cap. You can't change `esql.query.timeseries_result_truncation_max_size`.
+:::
+:::{applies-item} stack: preview 9.4+
+The number of rows is capped by [`esql.query.timeseries_result_truncation_max_size`](/reference/elasticsearch/configuration-reference/esql-settings.md#esql-query-timeseries-result-truncation-max-size).
+:::
+::::
+
 Numeric sample values in query results are JSON strings (including `NaN`, `+Inf`, and `-Inf`), matching common {{prom}} JSON encoding.
 
 Errors return a non-2xx HTTP status and a JSON body of the form:

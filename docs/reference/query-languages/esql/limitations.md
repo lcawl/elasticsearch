@@ -11,7 +11,7 @@ mapped_pages:
 
 ## Result set size limit [esql-max-rows]
 
-By default, an {{esql}} query returns up to 1,000 rows. You can increase the number of rows up to 10,000 using the [`LIMIT`](/reference/query-languages/esql/commands/limit.md) command.
+An {{esql}} query with no [`LIMIT`](/reference/query-languages/esql/commands/limit.md) returns at most the current default result size. A query with `LIMIT` can return more rows, up to the current maximum.
 
 :::{include} _snippets/common/result-set-size-limitation.md
 :::
