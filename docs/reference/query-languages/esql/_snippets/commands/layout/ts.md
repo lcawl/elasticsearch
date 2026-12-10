@@ -308,9 +308,18 @@ TS metrics-cpu | STATS AVG(cpu_time) BY attributes.cpu
   can filter out null values more efficiently.
 - Add a time range filter on `@timestamp` to limit the data volume scanned and improve query performance.
 - Time series aggregations produce large result sets, especially if they involve many dimensions and small time buckets.
-  The limits are updated accordingly, with the default result truncation size increased to 10,000 rows. For more
-  information on the limits and how to adjust them, refer to
-  [Result set size limitation](/reference/query-languages/esql/_snippets/common/result-set-size-limitation.md).
+  These queries use a higher current default result size.
+  For how the limit behaves in a query, refer to
+  [Result set size limit](/reference/query-languages/esql/limitations.md#esql-max-rows).
+
+::::{applies-switch}
+:::{applies-item} serverless: ga
+{{serverless-full}} uses that higher default. You can't change `esql.query.timeseries_result_truncation_default_size`.
+:::
+:::{applies-item} stack: preview 9.2, ga 9.4
+To adjust that default, refer to [`esql.query.timeseries_result_truncation_default_size`](/reference/elasticsearch/configuration-reference/esql-settings.md#esql-query-timeseries-result-truncation-default-size).
+:::
+::::
 
 ## Limitations
 

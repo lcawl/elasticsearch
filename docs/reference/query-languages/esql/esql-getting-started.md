@@ -142,12 +142,21 @@ A source command can be followed by one or more [processing commands](commands/p
 :width: 500px
 :::
 
-For example, you can use the [`LIMIT`](commands/limit.md) command to limit the number of rows that are returned, up to a maximum of 10,000 rows:
+For example, you can use the [`LIMIT`](commands/limit.md) command to limit the number of rows that are returned, up to the current maximum result size:
 
 ```esql
 FROM sample_data
 | LIMIT 3
 ```
+
+::::{applies-switch}
+:::{applies-item} serverless: ga
+You can't change that maximum.
+:::
+:::{applies-item} stack: ga
+That maximum is [`esql.query.result_truncation_max_size`](/reference/elasticsearch/configuration-reference/esql-settings.md#esql-query-result-truncation-max-size).
+:::
+::::
 
 ::::{tip}
 For readability, you can put each command on a separate line. However, you don’t have to. The following query is identical to the previous one:

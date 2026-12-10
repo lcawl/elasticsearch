@@ -232,7 +232,16 @@ When using the REST API on sparse datasets where many columns are `null`, consid
 
 ### Cap rows with LIMIT
 
-Always include a [`LIMIT`](/reference/query-languages/esql/commands/limit.md) on queries that return raw rows. {{esql}} appends a default limit of 1000 rows to every query. Reducing it with an explicit `LIMIT` is one of the simplest ways to speed up a query. Increasing it beyond the default makes serialization slower and can trigger deserialization errors in {{kib}}. The maximum configurable limit is 10,000 rows.
+Always include a [`LIMIT`](/reference/query-languages/esql/commands/limit.md) on queries that return raw rows. {{esql}} appends the current default result size to every query that omits `LIMIT`. Reducing that size with an explicit `LIMIT` is one of the simplest ways to speed up a query. Increasing it makes serialization slower and can trigger deserialization errors in {{kib}}.
+
+::::{applies-switch}
+:::{applies-item} serverless: ga
+{{serverless-full}} uses the same default and maximum. You can't change `esql.query.result_truncation_default_size` or `esql.query.result_truncation_max_size`.
+:::
+:::{applies-item} stack: ga
+The current default is [`esql.query.result_truncation_default_size`](/reference/elasticsearch/configuration-reference/esql-settings.md#esql-query-result-truncation-default-size). The highest `LIMIT` you can set is [`esql.query.result_truncation_max_size`](/reference/elasticsearch/configuration-reference/esql-settings.md#esql-query-result-truncation-max-size).
+:::
+::::
 
 ❌ **Don't:** Leave the result set unbounded
 ```esql
