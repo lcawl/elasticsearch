@@ -27,18 +27,33 @@ when the nested branches can be flattened into one branch point.
 * **Branch limits.** The limits depend on the branching mechanism and version:
 
 ::::{applies-switch}
-:::{applies-item} { "stack": "ga 9.6+", "serverless": "ga" }
-* **Maximum branch count.** A single `FORK` is capped at 8 branches by default
+:::{applies-item} serverless: ga
+{{serverless-full}} uses these limits. You can't change these cluster settings:
+
+* **Maximum branch count.** A single `FORK` is capped at 8 branches
   (`esql.query.max_branch_count_per_merge`).
 * View
   [query compaction](/reference/query-languages/esql/esql-views.md#query-compaction)
   flattens nested view unions only when the flat width is within
-  `esql.query.max_branch_count` (20 by default). The same setting caps nested
+  `esql.query.max_branch_count` (20). The same setting caps nested
   leaves across the whole query.
 * **Maximum branch level.** Nested branch points created by views, `FROM`
-  subqueries, and `FORK` are capped at 5 levels by default
+  subqueries, and `FORK` are capped at 5 levels
   (`esql.query.max_branch_level`). This limit counts nested branch points, not
   view nesting depth.
+:::
+:::{applies-item} stack: ga 9.6+
+* **Maximum branch count.** A single `FORK` is capped by
+  [`esql.query.max_branch_count_per_merge`](/reference/elasticsearch/configuration-reference/esql-settings.md#esql-query-max-branch-count-per-merge).
+* View
+  [query compaction](/reference/query-languages/esql/esql-views.md#query-compaction)
+  flattens nested view unions only when the flat width is within
+  [`esql.query.max_branch_count`](/reference/elasticsearch/configuration-reference/esql-settings.md#esql-query-max-branch-count).
+  The same setting caps nested leaves across the whole query.
+* **Maximum branch level.** Nested branch points created by views, `FROM`
+  subqueries, and `FORK` are capped by
+  [`esql.query.max_branch_level`](/reference/elasticsearch/configuration-reference/esql-settings.md#esql-query-max-branch-level).
+  This limit counts nested branch points, not view nesting depth.
 :::
 :::{applies-item} stack: preview 9.1-9.3, ga 9.4-9.5
 * **Maximum branch count.** `FORK` is capped at 8 branches.

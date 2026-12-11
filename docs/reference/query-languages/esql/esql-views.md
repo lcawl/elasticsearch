@@ -304,10 +304,18 @@ When multiple views are referenced within the same index pattern, each view exec
 
 ::::{applies-switch}
 
-:::{applies-item} { "stack": "ga 9.6+", "serverless": "ga" }
-[Query compaction](#query-compaction) flattens nested view branches into one merge only when the result has at most 20 branches by default (`esql.query.max_branch_count`). If flattening would exceed that cap, {{esql}} keeps the nested plan instead of failing the query. The same setting also caps the total number of leaf branches in the query.
+:::{applies-item} serverless: ga
+[Query compaction](#query-compaction) flattens nested view branches into one merge only when the result has at most 20 branches (`esql.query.max_branch_count`). If flattening would exceed that cap, {{esql}} keeps the nested plan instead of failing the query. The same setting also caps the total number of leaf branches in the query.
 
 A query and the views and subqueries it references are limited to 500 commands in total (`esql.query.max_command_count`). The limit applies both to the query as written and to the expanded plan after every view and subquery body is inlined, so deeply nested or heavily repeated view references fail instead of consuming unbounded memory.
+
+You can't change these cluster settings.
+:::
+
+:::{applies-item} stack: ga 9.6+
+[Query compaction](#query-compaction) flattens nested view branches into one merge only when the result is within [`esql.query.max_branch_count`](/reference/elasticsearch/configuration-reference/esql-settings.md#esql-query-max-branch-count). If flattening would exceed that cap, {{esql}} keeps the nested plan instead of failing the query. The same setting also caps the total number of leaf branches in the query.
+
+A query and the views and subqueries it references are limited by [`esql.query.max_command_count`](/reference/elasticsearch/configuration-reference/esql-settings.md#esql-query-max-command-count). The limit applies both to the query as written and to the expanded plan after every view and subquery body is inlined, so deeply nested or heavily repeated view references fail instead of consuming unbounded memory.
 :::
 
 :::{applies-item} stack: preview 9.4-9.5
@@ -348,10 +356,15 @@ other views, query compaction tries to flatten the inner branches into the outer
 branch set.
 
 ::::{applies-switch}
-:::{applies-item} { "stack": "ga 9.6+", "serverless": "ga" }
+:::{applies-item} serverless: ga
 Compaction produces a single-level plan when the flattened width is within
-`esql.query.max_branch_count` (20 by default). If flattening would exceed the
-limit, {{esql}} keeps the nested plan.
+`esql.query.max_branch_count` (20). If flattening would exceed the
+limit, {{esql}} keeps the nested plan. You can't change this setting.
+:::
+:::{applies-item} stack: ga 9.6+
+Compaction produces a single-level plan when the flattened width is within
+[`esql.query.max_branch_count`](/reference/elasticsearch/configuration-reference/esql-settings.md#esql-query-max-branch-count).
+If flattening would exceed the limit, {{esql}} keeps the nested plan.
 :::
 :::{applies-item} stack: preview 9.4-9.5
 Compaction produces the single branch point these versions require when the
